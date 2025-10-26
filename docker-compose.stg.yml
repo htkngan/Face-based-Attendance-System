@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  face-attendance-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: face-attendance-dev
+    ports:
+      - "6001:8000"
+    volumes:
+      - .:/app
+      - ./databases:/app/tenants
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - ENV=stagging
+      - DEBUG=1
+    restart: unless-stopped
+    networks:
+        dockerapi-dev:
+    command: uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+
+networks:
+  dockerapi-dev:
+    driver: bridge
